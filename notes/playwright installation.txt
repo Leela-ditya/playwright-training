@@ -1,0 +1,39 @@
+Installation :-
+=============
+
+Using VS Code extension
+
+Step 1 - Create a new folder and open in VS Code
+Step 2 - Goto Extensions section and install Playwright extension from Microsoft
+Step 3 - Goto View > Command Palette and type playwright > select install playwright
+Step 4 - Select the browsers and click ok
+Step 5 - It will install the libraries and create the project folders
+
+//Type in Terminal::-
+
+PS E:\Playwright_Automation> npm playwright -v
+10.9.2
+PS E:\Playwright_Automation> npx playwright --help
+
+Options:
+  -V, --version                          output the version number
+  -h, --help                             display help for command
+
+
+***************************************
+
+Installation :-
+=============
+
+Install using command as npm package
+Step 1 - Create a new folder and open in VS Code
+Step 2 - Goto Terminal and run command - npm init playwright@latest
+Step 3 - Following will be added
+- package.json - node project management file
+- playwright.config.js - Configuration file
+- tests folder - basic example test
+- tests-examples folder - detailed example tests
+- .gitignore - to be used during git commit and push
+- playwright.yml - to be used during ci cd pipeline (github workflows)
+Step 4 - Check playwright added - npm playwright -v
+Step 5 - Check playwright command options - npx playwright -h

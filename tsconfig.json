@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",        // Compile to the latest ECMAScript version                           
+    "module": "CommonJS",      // Module system for Node.js
+    "moduleResolution": "node", // Resolve modules like Node.js
+    "strict": true,            // Enable all strict type-checking options
+    "esModuleInterop": true,   // Allows default imports for CommonJS modules
+    "skipLibCheck": true,      // Skip type checking of declaration files
+    "forceConsistentCasingInFileNames": true, // Ensure consistent casing in file names
+    "outDir": "./dist",                       // Output directory for compiled files
+    "rootDir": ".",                           // Root directory of source files
+    "resolveJsonModule": true,                // Allow importing JSON files as modules
+    "types": ["node", "playwright"],          // Include the types for Node.js and Playwright
+    "declaration": true,                      // Generate .d.ts declaration files
+    "sourceMap": true                         // Generate source maps for debugging
+  },
+  "include": [
+    "src/**/*.ts",   // Include all TypeScript files in the src directory
+    "tests/**/*.ts"  // Include all TypeScript files in the tests directory
+, "tests/VisualComparison.spec.ts"  ],
+  "exclude": [
+    "node_modules",  // Exclude node_modules from compilation                                 
+    "dist"           // Exclude the output directory
+  ]
+}

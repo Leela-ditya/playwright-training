@@ -1,0 +1,102 @@
+Playwright is a free and open source framework for web automation testing. Created by Microsoft
+Applications: Web Browser Apps, Mobile Wep Apps and API.
+Browsers: All modern engines chromium, firefox and webkit. (headless or headed)
+
+Features of Playwright :-
+=======================
+
+Free | Open Source | Auto-wait
+Multi-Browser | Multi-Language | Multi-OS
+Built-in assertions | Easy Setup and Configuration
+Test retry, logs, screenshots, videos
+Functional | API | Accessibility testing
+Multi-tab and multi-window
+Built-in Reporters | Custom Reporters
+Frames | Shadow DOM
+CI CD | Docker support
+Recording | Debugging | Explore selectors
+Parallel testing
+
+ep3: How to create and run playwright test 
+============================================
+e.g. HomapageTest.spec.js
+
+ep4: Locating Elements in playwright
+=====================================
+
+Property
+CSS selectors
+Xpath
+
+Locate single Elements :-
+------------
+
+link/button
+--------
+await page.locator('locator').click()
+await page.click('locator');
+
+inputbox
+-----
+await page.locator('locator').fill('value')
+await page.fill('locator','value')
+
+Locate Multiple elements
+--------------------
+
+await page.$$("//div[@id='container']//div//h4/a");
+
+Assertions :
+===========
+
+Playwright includes test assertions in the form of expect function.
+
+https://playwright.dev/docs/test-assertions
+
+1) expect(page).toHaveURL() Page has URL
+2) expect (page).toHaveTitle() Page has title
+3) expect (locator).toBeVisible() Element is visible
+4) expect(locator).toBeEnabled() Control is enabled , expect(locator).toBeDisabled() Element is disabled
+5) expect(locator).toBeChecked() Radio/Checkbox is checked 
+6) expect (locator).toHaveAttribute() Element has attribute
+7) expect (locator).toHaveText() Element matches text
+8) expect(locator).toContainText() Element contains text
+9) expect(locator).toHaveValue(value) Input has a value
+10) expect (locator).toHaveCount() List of elements has given length
+
+Hard assertions - if any element is failed it will terminate immediately
+Soft assertions - if any element is failed it will mark that failed element and continue the rest of elements to execute
+
+Playwright Hooks:
+==================
+
+beforeEach: This hook is executed before each individual test.
+afterEach: This hook is executed after each individual test.
+
+beforeAll: This hook is executed once before any of the tests start running.
+afterAll: This hook is executed once after all the tests have been run.
+
+
+Filter :-
+------
+await page
+    .getByRole('listitem')
+    .filter({ hasText: 'Product 2' })
+    .getByRole('button', { name: 'Add to cart' })
+    .click();
+
+// 5 in-stock items
+await expect(page.getByRole('listitem').filter({ hasNotText: 'Out of stock' })).toHaveCount(5);
+
+This will only find a second button, because it is visible, and then click it.
+
+await page.locator('button').filter({ visible: true }).click();
+
+To take a screenshot of the row with "Mary" and "Say goodbye":
+
+const rowLocator = page.getByRole('listitem');
+
+await rowLocator
+    .filter({ hasText: 'Mary' })
+    .filter({ has: page.getByRole('button', { name: 'Say goodbye' }) })
+    .screenshot({ path: 'screenshot.png' }); 
